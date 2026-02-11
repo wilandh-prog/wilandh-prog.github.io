@@ -1,0 +1,192 @@
+================================================================================
+BOUNCE BLITZ 3D - GAME DESCRIPTION & CONTROLS
+================================================================================
+
+=== SHORT DESCRIPTION (for thumbnails/previews) ===
+
+Bounce higher, collect gems, and avoid deadly spikes in this addictive 3D vertical platformer! How high can you go?
+
+
+=== MEDIUM DESCRIPTION (for game page) ===
+
+Bounce Blitz 3D is an exciting 3D vertical platformer where you guide a glowing ball upward through an endless tower of colorful platforms. Time your movements perfectly to land on platforms, collect valuable gems, and avoid dangerous obstacles!
+
+The higher you climb, the harder it gets - platforms shrink, move, and break beneath you. Use your collected gems to unlock powerful upgrades like shields, double jumps, and gem magnets. Master the combo system to maximize your score and reach legendary heights!
+
+
+=== FULL DESCRIPTION (for detailed game page) ===
+
+BOUNCE BLITZ 3D - Reach for the Sky!
+
+Take control of a neon-glowing ball and bounce your way to glory in this thrilling 3D vertical platformer! Navigate through an endless tower of colorful platforms, each more challenging than the last.
+
+KEY FEATURES:
+
+Dynamic 3D Graphics - Beautiful neon aesthetics with stunning particle effects
+Gem Collection System - Gather gems to unlock powerful upgrades
+Multiple Platform Types:
+   - Normal Platforms - Safe and steady
+   - Super Bounce Platforms - Launch yourself higher!
+   - Moving Platforms - Time your jumps carefully
+   - Breaking Platforms - Quick! Jump before they fall!
+   - Spike Platforms - Deadly obstacles to avoid
+   - Tiny Platforms - Test your precision
+
+Progression System:
+   - 6 Unique Upgrades - Gem Magnet, Shield, Double Jump, and more!
+   - 8 Ball Skins - Customize your ball with awesome colors
+   - Combo System - Chain gem collections for massive score multipliers
+   - Milestone Achievements - Reach 50m, 100m, 150m and beyond!
+
+Game Modes:
+   - Endless Climbing - How high can you survive?
+   - Progressive Difficulty - The challenge grows as you climb
+   - Score Attack - Compete for the highest score
+
+Play Anywhere:
+   - Desktop & Mobile Support
+   - Smooth 60 FPS gameplay
+   - Cloud Save - Continue your progress on any device
+
+Can you master the bounce, collect all gems, and become a legend? The sky is not the limit!
+
+
+=== GAME CONTROLS ===
+
+DESKTOP CONTROLS:
+
+Movement:
+   - Arrow Keys (Left/Right) or A/D - Move left and right
+   - The ball bounces automatically when landing on platforms
+
+Special Abilities:
+   - SPACE - Use Double Jump (requires upgrade)
+   - P - Pause game
+
+Tips:
+   - Hold movement keys for precise control
+   - Release before landing for better accuracy
+   - Time your double jump carefully - you only get one per bounce!
+
+
+MOBILE/TOUCH CONTROLS:
+
+Touch Controls:
+   - Tap LEFT side of screen - Move left
+   - Tap RIGHT side of screen - Move right
+   - Tap CENTER (while falling) - Double Jump
+
+Tips:
+   - Swipe for continuous movement
+   - The ball bounces automatically
+   - Quick taps for small adjustments
+
+
+=== HOW TO PLAY ===
+
+1. OBJECTIVE
+   Bounce as high as possible while collecting gems and avoiding obstacles
+
+2. COLLECT GEMS
+   Gems appear above platforms - collect them for upgrades and score bonuses
+
+3. BUILD COMBOS
+   Collect gems quickly in succession to build combos and earn massive points!
+
+4. USE UPGRADES
+   Spend gems between runs to unlock powerful abilities:
+   - Gem Magnet - Attract nearby gems automatically
+   - Shield - Survive one spike hit
+   - Double Jump - Get a mid-air boost
+   - Gem Bonus - Earn more gems per collection
+   - Slow Fall - Fall slower for easier landings
+   - Score Bonus - Earn more points
+
+5. AVOID HAZARDS
+   - Red Spike Platforms - Instant death (unless you have a shield!)
+   - Breaking Platforms - Jump quickly before they fall
+   - Missing Platforms - Fall too far and it's game over
+
+6. UNLOCK SKINS
+   Use your gems to unlock 8 unique ball skins with different colors and effects
+
+
+=== STRATEGY TIPS ===
+
+Beginner Tips:
+   - Focus on landing in the CENTER of platforms
+   - Don't rush - wait for the right moment to move
+   - Collect gems near platforms first (easier and safer)
+   - Save gems for the Gem Magnet upgrade first - it makes collecting easier!
+
+Advanced Tips:
+   - Build combos by collecting gems quickly (2.5 second window)
+   - Use double jump to reach distant platforms or grab high gems
+   - Breaking platforms give you 0.5 seconds before falling - use it wisely!
+   - Moving platforms follow a pattern - watch and time your jump
+   - Shield upgrades save you from spikes - worth the investment!
+
+Pro Tips:
+   - Super bounce platforms (yellow) launch you extra high - plan ahead!
+   - Smaller platforms appear at higher altitudes - precision is key
+   - Score multipliers increase with combos - chain gems for huge scores
+   - Milestones appear every 50m - aim for the next one to stay motivated
+
+
+=== PLATFORM TYPES GUIDE ===
+
+CYAN (Normal) - Standard bounce, safe and reliable
+YELLOW (Super) - Extra high bounce, collect gems above!
+PURPLE (Moving) - Moves left/right or forward/back, time your landing
+BROWN (Breaking) - Shakes then falls after 0.5 seconds, jump fast!
+RED (Spike) - DANGER! Instant death unless you have a shield
+PURPLE TINY - Very small, requires precise landing
+
+
+=== UPGRADE DETAILS ===
+
+GEM MAGNET (Max Level 5)
+   Cost: 30 - 66 - 145 - 319 - 702 gems
+   Effect: Increases gem collection radius by 1.2m per level
+
+SHIELD (Max Level 3)
+   Cost: 80 - 200 - 500 gems
+   Effect: Survive spike platform hits (one per life per level)
+
+DOUBLE JUMP (Max Level 3)
+   Cost: 60 - 150 - 375 gems
+   Effect: Press SPACE/TAP while falling for mid-air boost
+
+GEM BONUS (Max Level 5)
+   Cost: 25 - 50 - 100 - 200 - 400 gems
+   Effect: +0.5 gems per collection per level
+
+SLOW FALL (Max Level 3)
+   Cost: 50 - 110 - 242 gems
+   Effect: Reduces gravity by 12% per level for easier landings
+
+SCORE BONUS (Max Level 5)
+   Cost: 20 - 36 - 65 - 117 - 211 gems
+   Effect: +30% score per level
+
+
+=== TECHNICAL INFO ===
+
+Platform: Web (HTML5)
+Compatibility: Desktop, Mobile, Tablet
+Technology: Three.js (WebGL)
+Save System: Cloud Save via CrazyGames SDK + Local Storage
+Audio: Procedural sound effects, ambient background music
+Graphics: Real-time 3D rendering with particle effects
+
+
+=== TAGS/KEYWORDS ===
+
+3D, Platformer, Arcade, Skill, Vertical, Endless, Casual, Collecting,
+Upgrades, Neon, Bounce, Jump, Score Attack, High Score, Addictive,
+One Button, Mobile, Touch, WebGL, Three.js
+
+
+================================================================================
+Ready for CrazyGames!
+================================================================================

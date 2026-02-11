@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bounce Blitz 3D - Cover Art Generator</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0014;
+    color: #fff;
+    padding: 40px;
+    text-align: center;
+}
+h1 {
+    color: #0ff;
+    text-shadow: 0 0 20px #0ff;
+    margin-bottom: 30px;
+}
+.controls {
+    margin: 30px 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+button {
+    padding: 15px 30px;
+    font-size: 16px;
+    border: 2px solid #0ff;
+    background: rgba(0,255,255,0.1);
+    color: #0ff;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s;
+    font-weight: bold;
+}
+button:hover {
+    background: rgba(0,255,255,0.25);
+    box-shadow: 0 0 20px rgba(0,255,255,0.4);
+    transform: scale(1.05);
+}
+#canvas {
+    border: 2px solid #0ff;
+    box-shadow: 0 0 30px rgba(0,255,255,0.3);
+    margin: 20px auto;
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+.info {
+    color: #8af;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h1>🎮 Bounce Blitz 3D - Cover Art Generator</h1>
+<p class="info">Click a button to generate cover art, then right-click the image to save it!</p>
+
+<div class="controls">
+    <button onclick="generate(1920, 1080)">Generate 1920×1080 (Landscape)</button>
+    <button onclick="generate(800, 1200)">Generate 800×1200 (Portrait)</button>
+    <button onclick="generate(800, 800)">Generate 800×800 (Square)</button>
+</div>
+
+<canvas id="canvas"></canvas>
+
+<script>
+function generate(width, height) {
+    const canvas = document.getElementById('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+
+    // Background gradient
+    const bgGrad = ctx.createRadialGradient(width/2, height/2, 0, width/2, height/2, Math.max(width, height));
+    bgGrad.addColorStop(0, '#1a0a3a');
+    bgGrad.addColorStop(0.5, '#0a0020');
+    bgGrad.addColorStop(1, '#000008');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, width, height);
+
+    // Stars
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 200; i++) {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        const size = Math.random() * 2;
+        ctx.globalAlpha = Math.random() * 0.8 + 0.2;
+        ctx.fillRect(x, y, size, size);
+    }
+    ctx.globalAlpha = 1;
+
+    const isPortrait = height > width;
+    const scale = Math.min(width, height) / 800;
+
+    // Platforms in perspective
+    const platformY = isPortrait ? height * 0.65 : height * 0.7;
+    const platforms = [
+        { x: width * 0.3, y: platformY, width: 150 * scale, color: '#00ffff', glow: '#00aaff' },
+        { x: width * 0.6, y: platformY - 80 * scale, width: 120 * scale, color: '#ff00aa', glow: '#aa0077' },
+        { x: width * 0.5, y: platformY - 160 * scale, width: 100 * scale, color: '#ffdd00', glow: '#ffaa00' },
+        { x: width * 0.25, y: platformY - 240 * scale, width: 90 * scale, color: '#00ff88', glow: '#00aa55' },
+    ];
+
+    platforms.forEach(plat => {
+        // Platform shadow
+        ctx.shadowColor = plat.glow;
+        ctx.shadowBlur = 30 * scale;
+        ctx.fillStyle = plat.color;
+        const h = 15 * scale;
+        ctx.fillRect(plat.x - plat.width/2, plat.y, plat.width, h);
+
+        // Glow edge
+        ctx.shadowBlur = 15 * scale;
+        ctx.strokeStyle = plat.color;
+        ctx.lineWidth = 3 * scale;
+        ctx.strokeRect(plat.x - plat.width/2 - 2, plat.y - 2, plat.width + 4, h + 4);
+    });
+
+    ctx.shadowBlur = 0;
+
+    // Main ball (glowing cyan sphere)
+    const ballX = width * 0.5;
+    const ballY = isPortrait ? height * 0.45 : height * 0.4;
+    const ballRadius = 60 * scale;
+
+    // Ball outer glow
+    const glowGrad = ctx.createRadialGradient(ballX, ballY, 0, ballX, ballY, ballRadius * 2.5);
+    glowGrad.addColorStop(0, 'rgba(0, 255, 255, 0.4)');
+    glowGrad.addColorStop(0.5, 'rgba(0, 255, 255, 0.2)');
+    glowGrad.addColorStop(1, 'rgba(0, 255, 255, 0)');
+    ctx.fillStyle = glowGrad;
+    ctx.beginPath();
+    ctx.arc(ballX, ballY, ballRadius * 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ball gradient
+    const ballGrad = ctx.createRadialGradient(
+        ballX - ballRadius * 0.3,
+        ballY - ballRadius * 0.3,
+        0,
+        ballX,
+        ballY,
+        ballRadius
+    );
+    ballGrad.addColorStop(0, '#aaffff');
+    ballGrad.addColorStop(0.4, '#00ffff');
+    ballGrad.addColorStop(1, '#0088cc');
+
+    ctx.shadowColor = '#00ffff';
+    ctx.shadowBlur = 40 * scale;
+    ctx.fillStyle = ballGrad;
+    ctx.beginPath();
+    ctx.arc(ballX, ballY, ballRadius, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Ball highlight
+    ctx.shadowBlur = 0;
+    const highlightGrad = ctx.createRadialGradient(
+        ballX - ballRadius * 0.4,
+        ballY - ballRadius * 0.4,
+        0,
+        ballX - ballRadius * 0.4,
+        ballY - ballRadius * 0.4,
+        ballRadius * 0.6
+    );
+    highlightGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+    highlightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    ctx.fillStyle = highlightGrad;
+    ctx.beginPath();
+    ctx.arc(ballX - ballRadius * 0.3, ballY - ballRadius * 0.3, ballRadius * 0.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gems floating around
+    const gems = [
+        { x: width * 0.7, y: height * 0.35, size: 25 * scale },
+        { x: width * 0.3, y: height * 0.25, size: 20 * scale },
+        { x: width * 0.8, y: height * 0.55, size: 18 * scale },
+    ];
+
+    gems.forEach(gem => {
+        ctx.save();
+        ctx.translate(gem.x, gem.y);
+        ctx.rotate(Math.PI / 4);
+
+        ctx.shadowColor = '#ffff00';
+        ctx.shadowBlur = 20 * scale;
+
+        const gemGrad = ctx.createLinearGradient(-gem.size, -gem.size, gem.size, gem.size);
+        gemGrad.addColorStop(0, '#ffff00');
+        gemGrad.addColorStop(0.5, '#ffdd00');
+        gemGrad.addColorStop(1, '#ffaa00');
+        ctx.fillStyle = gemGrad;
+
+        // Diamond shape
+        ctx.beginPath();
+        ctx.moveTo(0, -gem.size);
+        ctx.lineTo(gem.size * 0.7, 0);
+        ctx.lineTo(0, gem.size);
+        ctx.lineTo(-gem.size * 0.7, 0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.restore();
+    });
+
+    // Spike platform (danger element)
+    const spikeX = width * 0.8;
+    const spikeY = platformY - 320 * scale;
+    const spikeWidth = 100 * scale;
+
+    ctx.shadowColor = '#ff0000';
+    ctx.shadowBlur = 30 * scale;
+    ctx.fillStyle = '#ff0000';
+    ctx.fillRect(spikeX - spikeWidth/2, spikeY, spikeWidth, 15 * scale);
+
+    // Spikes on platform
+    for (let i = 0; i < 5; i++) {
+        const sx = spikeX - spikeWidth/2 + (i + 0.5) * (spikeWidth / 5);
+        ctx.beginPath();
+        ctx.moveTo(sx - 8 * scale, spikeY);
+        ctx.lineTo(sx, spikeY - 20 * scale);
+        ctx.lineTo(sx + 8 * scale, spikeY);
+        ctx.closePath();
+        ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+
+    // Title
+    const titleY = isPortrait ? height * 0.15 : height * 0.2;
+    const titleSize = isPortrait ? Math.min(80 * scale, 60) : Math.min(100 * scale, 80);
+
+    ctx.font = `bold ${titleSize}px Arial, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Title shadow/glow
+    ctx.shadowColor = '#00ffff';
+    ctx.shadowBlur = 40 * scale;
+    ctx.fillStyle = '#00ffff';
+    ctx.fillText('BOUNCE BLITZ', width / 2, titleY);
+
+    ctx.shadowBlur = 60 * scale;
+    ctx.fillText('BOUNCE BLITZ', width / 2, titleY);
+
+    // Title main
+    ctx.shadowBlur = 20 * scale;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillText('BOUNCE BLITZ', width / 2, titleY);
+
+    // "3D" subtitle
+    ctx.shadowBlur = 30 * scale;
+    ctx.font = `bold ${titleSize * 0.5}px Arial, sans-serif`;
+    ctx.fillStyle = '#ff00aa';
+    ctx.shadowColor = '#ff00aa';
+    ctx.fillText('3D', width / 2, titleY + titleSize * 0.7);
+
+    // Tagline
+    ctx.shadowBlur = 15 * scale;
+    ctx.font = `${Math.min(24 * scale, 20)}px Arial, sans-serif`;
+    ctx.fillStyle = '#8af';
+    ctx.shadowColor = '#08f';
+    ctx.fillText('Bounce Higher • Collect Gems • Become Legendary', width / 2, titleY + titleSize * 1.3);
+
+    ctx.shadowBlur = 0;
+
+    // Motion lines/particles for energy
+    ctx.strokeStyle = 'rgba(0, 255, 255, 0.3)';
+    ctx.lineWidth = 2 * scale;
+    for (let i = 0; i < 15; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 100 * scale + Math.random() * 150 * scale;
+        const x1 = ballX + Math.cos(angle) * (ballRadius + 20 * scale);
+        const y1 = ballY + Math.sin(angle) * (ballRadius + 20 * scale);
+        const x2 = ballX + Math.cos(angle) * dist;
+        const y2 = ballY + Math.sin(angle) * dist;
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    }
+
+    alert(`Cover art ${width}×${height} generated! Right-click the image and "Save image as..." to download.`);
+}
+
+// Generate default on load
+window.onload = () => generate(1920, 1080);
+</script>
+</body>
+</html>
